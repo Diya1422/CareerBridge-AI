@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerBridge - By Diya Sharma</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <b>CareerBridge</b>
+  <span id="userNameTop">Guest</span>
+</div>
+
+<!-- LOGIN -->
+<div id="loginPage" class="box">
+  <h2>Welcome to CareerBridge</h2>
+  <p>Hi, main Diya Sharma. Maine ye project banaya hai - resume check, jobs aur interview practice ke liye.</p>
+  
+  <p><b>Login / Signup</b></p>
+  <input id="nameInput" placeholder="Apna naam likho - e.g. Diya Sharma">
+  <input id="emailInput" placeholder="Email">
+  <select id="branchInput">
+    <option>B.Tech CSE</option>
+    <option>B.Tech IT</option>
+    <option>BCA</option>
+    <option>MCA</option>
+    <option>Other</option>
+  </select>
+  <button onclick="doLogin()">Login Karke Andar Jao →</button>
+  <p class="small">Tumhara data is phone ke browser me save hoga. Logout karne par bhi rahega.</p>
+</div>
+
+<!-- MAIN APP -->
+<div id="mainApp" class="hidden">
+  <div class="menu">
+    <button onclick="openPage('homePage')">Home</button>
+    <button onclick="openPage('resumePage')">Resume Check</button>
+    <button onclick="openPage('jobsPage')">Jobs</button>
+    <button onclick="openPage('interviewPage')">Interview</button>
+    <button onclick="openPage('roadmapPage')">Roadmap</button>
+    <button onclick="doLogout()" style="background:#eee">Logout</button>
+  </div>
+
+  <div id="homePage" class="box">
+    <h2>Hi, <span id="hiName">Dost</span> 👋</h2>
+    <p>Branch: <span id="hiBranch"></span></p>
+    <hr>
+    <p><b>Tum yaha kya kar sakte ho?</b></p>
+    <p>1. Apna resume paste karke check karo ki kya kami hai<br>
+    2. Apni skills ke hisab se jobs dekho<br>
+    3. Interview ke sawal practice karo<br>
+    4. 30 din ka plan banao</p>
+    <button onclick="openPage('resumePage')">Resume Check Karo →</button>
+  </div>
+
+  <div id="resumePage" class="box hidden">
+    <h2>Resume Check</h2>
+    <p>Apna resume ya skills yaha paste karo. Mai batungi kya missing hai.</p>
+    <textarea id="resumeText" rows="6" placeholder="Yaha likho... Mera naam... Meri skills Java, HTML... Maine ek project banaya..."></textarea>
+    <button onclick="checkResume()">Check Karo</button>
+    <div id="resumeResult"></div>
+  </div>
+
+  <div id="jobsPage" class="box hidden">
+    <h2>Jobs - Tumhari Skills Ke Hisab Se</h2>
+    <input id="skillInput" placeholder="e.g. Java / Python / HTML" value="Java">
+    <button onclick="showJobs()">Jobs Dikhao</button>
+    <div id="jobList"></div>
+  </div>
+
+  <div id="interviewPage" class="box hidden">
+    <h2>Interview Practice</h2>
+    <p>Darne ki zarurat nahi, ye sirf practice hai.</p>
+    <select id="roleSelect">
+      <option>Java Developer</option>
+      <option>Frontend Developer</option>
+      <option>Data Analyst</option>
+    </select>
+    <button onclick="startInterview()">Interview Shuru Karo</button>
+    <div id="chatBox" class="chat">Abhi start nahi hua...</div>
+    <input id="ansInput" placeholder="Apna jawab yaha likho...">
+    <button onclick="submitAns()">Jawab Bhejo</button>
+  </div>
+
+  <div id="roadmapPage" class="box hidden">
+    <h2>Mera 30 Din Ka Plan</h2>
+    <input id="goalInput" placeholder="e.g. Java Developer banna hai">
+    <button onclick="makeRoadmap()">Mera Plan Banao</button>
+    <div id="roadmapResult"></div>
+  </div>
+
+  <p class="small" style="text-align:center">Made by Diya Sharma | For GeeksforGeeks x Codex Competition</p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
