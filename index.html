@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerBridge — By Diya Sharma</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="header">
+  <div class="logo">CareerBridge<span>.</span></div>
+  <div class="header-right">
+    <span id="topName">Guest</span>
+    <div class="avatar" id="avatar">G</div>
+  </div>
+</header>
+
+<!-- LOGIN / ONBOARDING -->
+<div id="loginPage">
+  <div class="login-wrap">
+    <div class="login-left">
+      <span class="badge">● LIVE FOR STUDENTS</span>
+      <h1>Your career,<br>from resume<br>to <span class="orange">recruitment.</span></h1>
+      <p>Analyse your resume like a recruiter, find jobs that match your skills, and practice interviews with AI-style feedback.</p>
+      <div class="mini-stats">
+        <div><b>4 Tools</b><span>In One App</span></div>
+        <div><b>100%</b><span>Free For Students</span></div>
+        <div><b>30 Days</b><span>To Job Ready</span></div>
+      </div>
+    </div>
+    <div class="login-card">
+      <h2>Get Started</h2>
+      <p class="muted">Create your profile to continue</p>
+      <label>Full Name</label>
+      <input id="nameInput" placeholder="e.g. Diya Sharma">
+      <label>Email</label>
+      <input id="emailInput" placeholder="e.g. diya@gmail.com">
+      <label>Your Branch</label>
+      <select id="branchInput"><option>B.Tech CSE</option><option>B.Tech IT</option><option>BCA</option><option>MCA</option><option>Other</option></select>
+      <label>Your Top Skill</label>
+      <select id="skillTop"><option>Java</option><option>Python</option><option>HTML / CSS</option><option>JavaScript</option><option>Data Analysis</option></select>
+      <button class="btn-primary" onclick="doLogin()">Continue to Dashboard →</button>
+      <p class="tiny">By continuing, you agree to explore CareerBridge.<br>Made by Diya Sharma</p>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="mainApp" class="hidden">
+
+<nav class="tabs">
+  <button class="tab active" onclick="openPage('homePage',this)">🏠 Dashboard</button>
+  <button class="tab" onclick="openPage('resumePage',this)">📄 Resume</button>
+  <button class="tab" onclick="openPage('jobsPage',this)">💼 Jobs</button>
+  <button class="tab" onclick="openPage('companiesPage',this)">🏢 Companies</button>
+  <button class="tab" onclick="openPage('interviewPage',this)">🎤 Interview</button>
+  <button class="tab" onclick="openPage('roadmapPage',this)">🗓️ Roadmap</button>
+</nav>
+
+<main class="container">
+
+<!-- DASHBOARD -->
+<section id="homePage" class="page">
+  <div class="dash-top">
+    <div>
+      <h2>Good evening, <span id="hiName">Friend</span> 👋</h2>
+      <p class="muted">Here is your career progress today.</p>
+    </div>
+    <button class="btn-outline" onclick="doLogout()">Logout</button>
+  </div>
+
+  <div class="progress-card">
+    <div class="progress-head"><b>Job-Ready Progress</b><b id="progressPct">0%</b></div>
+    <div class="bar"><div id="progressBar"></div></div>
+    <p id="progressText" class="muted small">Complete all 4 steps to become job-ready.</p>
+    <div class="steps">
+      <div class="step" id="stepResume"><span>📄</span><b>Resume</b><small id="tickResume">Not Done</small></div>
+      <div class="step" id="stepJobs"><span>💼</span><b>Jobs</b><small id="tickJobs">Not Done</small></div>
+      <div class="step" id="stepInterview"><span>🎤</span><b>Interview</b><small id="tickInterview">Not Done</small></div>
+      <div class="step" id="stepRoadmap"><span>🗓️</span><b>Roadmap</b><small id="tickRoadmap">Not Done</small></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Your Last ATS Score</h3>
+      <div class="big-score"><span id="lastScore">--</span><small>/ 100</small></div>
+      <p class="muted small" id="lastScoreText">Check your resume to get your score.</p>
+      <button class="btn-primary" onclick="openPage('resumePage')">Check Resume →</button>
+    </div>
+    <div class="card">
+      <h3>💡 Recruiter Tip of the Day</h3>
+      <p id="dailyTip" class="tip-text">Loading...</p>
+      <button class="btn-outline" onclick="newTip()">Next Tip →</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Your Activity</h3>
+    <div id="historyBox"><p class="muted small">No activity yet. Start with Resume Check.</p></div>
+  </div>
+
+  <div class="grid-3">
+    <div class="mini-card" onclick="openPage('jobsPage')"><span>💼</span><b>12 Jobs</b><p>Matching your skill</p></div>
+    <div class="mini-card" onclick="openPage('companiesPage')"><span>🏢</span><b>8 Companies</b><p>Hiring freshers</p></div>
+    <div class="mini-card" onclick="openPage('interviewPage')"><span>🎤</span><b>20 Questions</b><p>Practice set</p></div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resumePage" class="page hidden">
+  <div class="card">
+    <span class="tag">AI POWERED</span>
+    <h2>Resume Analyser</h2>
+    <p class="muted">Paste your resume. Our analyser checks skills, projects, and ATS keywords like a real recruiter.</p>
+    <textarea id="resumeText" rows="7" placeholder="Paste your resume here...&#10;&#10;Example:&#10;Name: Diya Sharma&#10;Skills: Java, HTML, CSS, SQL&#10;Project: Made a CareerBridge website with login, jobs and interview practice..."></textarea>
+    <div class="row">
+      <select id="targetRole"><option>Java Developer</option><option>Frontend Developer</option><option>Data Analyst</option><option>Python Developer</option></select>
+      <button class="btn-primary" onclick="checkResume()">Analyse Resume →</button>
+    </div>
+    <div id="scoreBox" class="hidden score-box">
+      <div class="gauge-wrap">
+        <div class="gauge" id="scoreCircle"><div class="gauge-inner"><span id="scoreNumber">0</span><small>ATS SCORE</small></div></div>
+        <div class="gauge-info">
+          <h3 id="scoreLabel">Analysing...</h3>
+          <p class="muted small" id="scoreDesc"></p>
+          <div id="skillsFound"></div>
+        </div>
+      </div>
+      <div id="resumeResult"></div>
+      <button class="btn-primary" onclick="openPage('jobsPage')">See Matching Jobs →</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>What Recruiters Check</h3>
+    <p class="check">✓ Skills clearly mentioned &nbsp; ✓ 1-2 Projects with details &nbsp; ✓ No spelling mistakes<br>✓ Contact + GitHub link &nbsp; ✓ Action words: Built, Created, Improved</p>
+  </div>
+</section>
+
+<!-- JOBS -->
+<section id="jobsPage" class="page hidden">
+  <div class="card">
+    <h2>Jobs Matched For You</h2>
+    <p class="muted">Based on your profile: <b id="profileSkill">Java</b> • Fresher Friendly</p>
+    <div class="filter-row">
+      <input id="skillInput" placeholder="Search skill - Java, Python..." value="Java">
+      <select id="locFilter"><option value="All">All Locations</option><option>Noida</option><option>Pune</option><option>Bangalore</option><option>Remote</option></select>
+      <button class="btn-primary" onclick="showJobs()">Search</button>
+    </div>
+    <div id="jobList"></div>
+  </div>
+</section>
+
+<!-- COMPANIES -->
+<section id="companiesPage" class="page hidden">
+  <div class="card">
+    <h2>Top Companies Hiring Freshers</h2>
+    <p class="muted">Tap a company to see what skills they want.</p>
+    <div id="companyList"></div>
+  </div>
+</section>
+
+<!-- INTERVIEW -->
+<section id="interviewPage" class="page hidden">
+  <div class="card">
+    <div class="interview-head"><h2>AI Mock Interview</h2><span class="timer" id="timerBadge">⏱ 30s</span></div>
+    <p class="muted">Answer like a real interview. You get instant feedback + score.</p>
+    <select id="roleSelect"><option>Java Developer</option><option>Frontend Developer</option><option>Data Analyst</option><option>HR Round</option></select>
+    <button class="btn-primary" onclick="startInterview()">Start Interview →</button>
+    <div id="chatBox" class="chat">Click Start to begin. I will ask you questions one by one.</div>
+    <input id="ansInput" placeholder="Type your answer here...">
+    <button class="btn-primary" onclick="submitAns()">Submit Answer →</button>
+    <p class="muted small">Your answers are saved in Your Activity on Dashboard.</p>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmapPage" class="page hidden">
+  <div class="card">
+    <h2>Your 30-Day Roadmap</h2>
+    <p class="muted">A personalised plan to become job-ready.</p>
+    <input id="goalInput" placeholder="e.g. I want to become a Java Developer">
+    <button class="btn-primary" onclick="makeRoadmap()">Generate My Roadmap →</button>
+    <div id="roadmapResult"></div>
+    <div id="checklist" class="hidden">
+      <h3 style="margin-top:16px">Tick As You Complete ✅</h3>
+      <label class="check-item"><input type="checkbox" onchange="checkRoadmapTask(this)"> Fix my resume with ATS keywords</label>
+      <label class="check-item"><input type="checkbox" onchange="checkRoadmapTask(this)"> Push 1 project to GitHub</label>
+      <label class="check-item"><input type="checkbox" onchange="checkRoadmapTask(this)"> Practice 5 interview questions</label>
+      <label class="check-item"><input type="checkbox" onchange="checkRoadmapTask(this)"> Apply to 5 companies</label>
+    </div>
+  </div>
+</section>
+
+<p class="footer">Made by Diya Sharma • CareerBridge • For GeeksforGeeks × Codex Competition</p>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
