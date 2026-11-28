@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerBridge AI - From Resume to Recruitment</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">🚀 CareerBridge <span>AI</span></div>
+  <button class="login-btn" onclick="showPage('login')">Login</button>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="active" onclick="showPage('home', this)">Home</button>
+  <button onclick="showPage('resume', this)">Resume Analyzer</button>
+  <button onclick="showPage('jobs', this)">Jobs</button>
+  <button onclick="showPage('interview', this)">Mock Interview</button>
+  <button onclick="showPage('roadmap', this)">Roadmap</button>
+</nav>
+
+<main class="container">
+
+  <!-- HOME -->
+  <section id="home" class="page">
+    <div class="hero">
+      <h1>From Resume to Recruitment</h1>
+      <p>Your Complete Career Journey in One Platform. Analyze Resume, Find Real Jobs, Practice Interviews & Get Hired.</p>
+      <button class="btn-primary" onclick="showPage('resume')">Start Your Journey →</button>
+      <div class="stats">
+        <div><b>12,500+</b><br><span>Students</span></div>
+        <div><b>850+</b><br><span>Companies</span></div>
+        <div><b>92%</b><br><span>Success Rate</span></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card"><h3>📄 AI Resume Analyzer</h3><p>Real AI reads your resume and gives ATS Score, Missing Skills & Improvements.</p></div>
+      <div class="card"><h3>💼 Job Matching</h3><p>Jobs matched from our DBMS based on your skills, education & location.</p></div>
+      <div class="card"><h3>🏢 Company Finder</h3><p>Find companies hiring for your skills - Infosys, TCS, Accenture & more.</p></div>
+      <div class="card"><h3>🎤 AI Mock Interview</h3><p>Practice with real AI interviewer. Get real feedback & score.</p></div>
+    </div>
+  </section>
+
+  <!-- LOGIN -->
+  <section id="login" class="page hidden">
+    <div class="card">
+      <h2>Welcome Back</h2>
+      <p>Login to save your resume, jobs & interview history in DBMS.</p>
+      <input type="email" id="loginEmail" placeholder="Email - e.g. you@gmail.com">
+      <input type="password" id="loginPass" placeholder="Password">
+      <button class="btn-primary" onclick="login()">Login</button>
+      <p style="text-align:center; margin-top:10px; font-size:14px;">New user? <a href="#" onclick="showPage('register')">Create Account</a></p>
+      <p id="loginMsg" class="msg"></p>
+    </div>
+  </section>
+
+  <!-- REGISTER -->
+  <section id="register" class="page hidden">
+    <div class="card">
+      <h2>Create Account</h2>
+      <input type="text" id="regName" placeholder="Full Name">
+      <input type="email" id="regEmail" placeholder="Email">
+      <input type="password" id="regPass" placeholder="Password">
+      <input type="text" id="regEdu" placeholder="Education - e.g. B.Tech CSE">
+      <button class="btn-primary" onclick="register()">Create Account</button>
+      <p id="regMsg" class="msg"></p>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume" class="page hidden">
+    <div class="card">
+      <h2>1. AI Resume Analyzer</h2>
+      <p>Paste your full resume text below. Our AI + DBMS will analyze it.</p>
+      <textarea id="resumeText" rows="7" placeholder="Paste your resume here... Example: Name: Rahul, B.Tech CSE, Skills: Java, Python, SQL, Projects: E-commerce website..."></textarea>
+      <button class="btn-primary" onclick="analyzeResume()">Analyze With Real AI →</button>
+      <div id="resumeResult"></div>
+    </div>
+  </section>
+
+  <!-- JOBS -->
+  <section id="jobs" class="page hidden">
+    <div class="card">
+      <h2>2. Jobs Matched For You</h2>
+      <div class="search-row">
+        <input type="text" id="jobSkill" placeholder="Search skill - Java, Python, SQL..." value="Java">
+        <button class="btn-primary" onclick="loadJobs()">Search Jobs</button>
+      </div>
+      <div id="jobList"><p>Click Search to load real jobs from DBMS...</p></div>
+    </div>
+  </section>
+
+  <!-- INTERVIEW -->
+  <section id="interview" class="page hidden">
+    <div class="card">
+      <h2>3. AI Mock Interview</h2>
+      <select id="interviewRole">
+        <option>Java Developer</option>
+        <option>Frontend Developer</option>
+        <option>Data Analyst</option>
+        <option>Python Developer</option>
+        <option>HR / Management</option>
+      </select>
+      <button class="btn-primary" onclick="startInterview()">Start Interview</button>
+      <div class="chat" id="chatBox">Click Start to begin your interview...</div>
+      <input type="text" id="userAnswer" placeholder="Type your answer here...">
+      <button class="btn-primary" onclick="submitAnswer()">Submit Answer →</button>
+      <p id="interviewMsg" class="msg"></p>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="roadmap" class="page hidden">
+    <div class="card">
+      <h2>4. Your 30-Day Career Roadmap</h2>
+      <input type="text" id="goalRole" placeholder="Your Goal - e.g. Become Java Developer">
+      <button class="btn-primary" onclick="generateRoadmap()">Generate My Roadmap With AI →</button>
+      <div id="roadmapResult"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>CareerBridge AI • Built with HTML, CSS, JavaScript + DBMS + OpenAI • GeeksforGeeks × OpenAI Codex</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
